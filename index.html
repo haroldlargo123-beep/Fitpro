@@ -227,7 +227,7 @@ input,textarea,select{font-family:inherit;font-size:13px}
 .cloud-pill{background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow);border-radius:99px;padding:8px 12px;font-size:12px;color:var(--text2);display:flex;align-items:center;gap:8px}
 .cloud-dot{width:8px;height:8px;border-radius:50%;background:var(--text3)}.cloud-dot.ok{background:var(--success)}.cloud-dot.warn{background:var(--accent)}.cloud-dot.err{background:var(--primary)}
 .logout-btn{padding:7px 12px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:white;font-size:12px}.logout-btn:hover{background:var(--primary)}
-body.locked .top-bar,body.locked .cloud-bar,body.locked .ui-hero,body.locked .v2-showcase,body.locked #plan-page,body.locked #stats-page,body.locked #routine-page,body.locked #admin-page,body.locked .modal-overlay{display:none!important}body.locked #authScreen{display:flex!important}body:not(.locked) #authScreen{display:none!important}
+body.locked .top-bar,body.locked .ui-hero,body.locked .v2-showcase,body.locked #plan-page,body.locked #stats-page,body.locked #routine-page,body.locked #admin-page,body.locked .modal-overlay{display:none!important}body.locked #authScreen{display:flex!important}body:not(.locked) #authScreen{display:none!important}
 
 
 /* ADMIN + ADVANCED FEATURES */
@@ -809,45 +809,47 @@ body[data-theme="light"] .prog-bar-label{
   .fix9-media-video-box a{min-height:210px!important}
 }
 </style>
-<style id="fitplan-tab-cache-spinner-nav-v2-style">
-/* --- Cache + spinner premium + sin flash del login --- */
-body.fitplan-session-boot #authScreen{display:none!important}
-body.fitplan-session-boot .top-bar,
-body.fitplan-session-boot .cloud-bar,
-body.fitplan-session-boot .ui-hero,
-body.fitplan-session-boot .v2-showcase,
-body.fitplan-session-boot #plan-page,
-body.fitplan-session-boot #stats-page,
-body.fitplan-session-boot #routine-page,
-body.fitplan-session-boot #admin-page,
-body.fitplan-session-boot .modal-overlay{display:none!important}
-
-#fitplanBootOverlay{
-  position:fixed; inset:0; z-index:100001; display:none; align-items:center; justify-content:center;
-  background:linear-gradient(140deg, rgba(10,12,16,.88), rgba(28,14,6,.84)); backdrop-filter:blur(10px);
-}
-#fitplanBootOverlay.show{display:flex}
-.fitplan-boot-card{
-  display:flex; flex-direction:column; align-items:center; gap:16px; padding:28px 30px; min-width:260px;
-  border-radius:28px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.12);
-  box-shadow:0 24px 70px rgba(0,0,0,.30); color:#fff;
-}
-.fitplan-boot-spinner{
-  width:58px; height:58px; border-radius:50%; border:4px solid rgba(255,255,255,.14);
-  border-top-color:#ff8f32; animation:fitplanBootSpin .9s linear infinite;
-  box-shadow:0 0 28px rgba(255,106,0,.16);
-}
-.fitplan-boot-title{font-family:'Oswald','Segoe UI',sans-serif;font-size:18px;letter-spacing:.06em;text-transform:uppercase}
-.fitplan-boot-sub{font-size:13px;line-height:1.6;color:rgba(255,255,255,.82);text-align:center;max-width:290px}
-@keyframes fitplanBootSpin{to{transform:rotate(360deg)}}
+<style id="fitplan-final-no-autoreload-live-style">
+/* Spinner solo para carga real inicial/manual, nunca para cambio de pestaña del navegador */
+body.fitplan-boot-checking #authScreen{display:none!important}
+body.fitplan-boot-checking .top-bar,
+body.fitplan-boot-checking .ui-hero,
+body.fitplan-boot-checking .v2-showcase,
+body.fitplan-boot-checking #plan-page,
+body.fitplan-boot-checking #stats-page,
+body.fitplan-boot-checking #routine-page,
+body.fitplan-boot-checking #admin-page,
+body.fitplan-boot-checking .modal-overlay{display:none!important}
+#fitplanBootOverlayFinal{position:fixed;inset:0;z-index:100004;display:none;align-items:center;justify-content:center;background:linear-gradient(140deg,rgba(10,12,16,.90),rgba(28,14,6,.84));backdrop-filter:blur(10px)}
+#fitplanBootOverlayFinal.show{display:flex}
+.fitplan-boot-final-card{display:flex;flex-direction:column;align-items:center;gap:15px;min-width:260px;padding:28px 30px;border-radius:28px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);box-shadow:0 24px 70px rgba(0,0,0,.30);color:#fff;text-align:center}
+.fitplan-boot-final-spinner{width:56px;height:56px;border-radius:50%;border:4px solid rgba(255,255,255,.14);border-top-color:#ff8f32;animation:fitplanFinalSpin .9s linear infinite;box-shadow:0 0 28px rgba(255,106,0,.16)}
+.fitplan-boot-final-title{font-family:'Oswald','Segoe UI',sans-serif;font-size:18px;letter-spacing:.06em;text-transform:uppercase}
+.fitplan-boot-final-sub{font-size:13px;line-height:1.6;color:rgba(255,255,255,.82);max-width:290px}
+@keyframes fitplanFinalSpin{to{transform:rotate(360deg)}}
+#fitplanLiveToastFinal{position:fixed;right:18px;bottom:18px;z-index:100005;display:flex;flex-direction:column;gap:10px;pointer-events:none}
+.fitplan-final-toast{min-width:240px;max-width:380px;padding:12px 14px;border-radius:16px;background:rgba(12,16,24,.94);color:#fff;border:1px solid rgba(255,255,255,.10);box-shadow:0 18px 36px rgba(0,0,0,.24);font-size:13px;line-height:1.45;opacity:0;transform:translateY(8px);transition:opacity .22s ease,transform .22s ease}
+.fitplan-final-toast.show{opacity:1;transform:translateY(0)}
+.fitplan-final-toast.ok{background:linear-gradient(135deg,rgba(18,55,24,.96),rgba(16,88,41,.96))}
+.fitplan-final-toast.info{background:linear-gradient(135deg,rgba(18,35,61,.96),rgba(26,83,154,.96))}
+.fitplan-final-toast.warn{background:linear-gradient(135deg,rgba(74,40,8,.96),rgba(144,92,18,.96))}
+.fitplan-final-toast.err{background:linear-gradient(135deg,rgba(78,16,20,.96),rgba(170,42,50,.96))}
 </style>
-<style id="fitplan-spinner-fix-style">
-/* Ajuste visual mínimo para overlay más ágil */
-#fitplanBootOverlay.fix-fast .fitplan-boot-card{
-  transform:scale(.98);
-  transition:transform .18s ease, opacity .18s ease;
-}
-#fitplanBootOverlay.fix-fast.show .fitplan-boot-card{transform:scale(1)}
+<style id="fitplan-restore-theme-no-tab-reload-style">
+/* Botón claro/oscuro restaurado */
+.theme-restore-shell{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.theme-restore-switch{position:relative;width:78px;height:34px;border-radius:999px;background:linear-gradient(90deg,rgba(255,209,102,.35),rgba(64,122,255,.28));border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:space-between;padding:0 9px;color:#fff;overflow:hidden}
+.theme-restore-switch::before{content:"";position:absolute;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.25);left:3px;transition:transform .24s ease,background .24s ease}
+body[data-theme="dark"] .theme-restore-switch::before{transform:translateX(44px);background:#111827}
+.theme-restore-switch .sun,.theme-restore-switch .moon{position:relative;z-index:2;font-size:15px;line-height:1}
+.theme-restore-info{display:flex;flex-direction:column;line-height:1.05;min-width:70px}
+.theme-restore-label{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;color:rgba(255,255,255,.88)}
+.theme-restore-sub{font-size:9px;font-weight:700;color:rgba(255,255,255,.58);margin-top:2px}
+.auth-theme-restore-holder{margin-top:14px;display:flex;justify-content:center}
+.auth-theme-restore-holder .theme-restore-shell{background:var(--bg);border-color:var(--border);color:var(--text)}
+.auth-theme-restore-holder .theme-restore-label{color:var(--text)}
+.auth-theme-restore-holder .theme-restore-sub{color:var(--text3)}
+.auth-theme-restore-holder .theme-restore-switch{background:var(--card);border-color:var(--border)}
 </style>
 </head>
 
@@ -894,7 +896,7 @@ body.fitplan-session-boot .modal-overlay{display:none!important}
   <div class="top-bar-inner">
     <button class="logo" id="topReloadLogo" type="button" title="Recargar FitPlan Pro" aria-label="Recargar FitPlan Pro">
       <img class="fitplan-logo-img" src="https://i.postimg.cc/Gp69Rrkd/Chat-GPT-Image-1-jun-2026-09-36-55-p-m.png" alt="FitPlan Pro">
-      <span class="fitplan-logo-text">Fit<span>Plan</span> Pro</span>
+      <span class="fitplan-logo-text"><strong>Fit<span style="color:var(--primary)">Plan</span> Pro</strong><small>Entrenamiento inteligente</small></span>
     </button>
     <nav class="top-nav">
       <button class="nav-btn active" onclick="showPage('plan')">Plan</button>
@@ -906,12 +908,12 @@ body.fitplan-session-boot .modal-overlay{display:none!important}
       <span class="search-icon">🔍</span>
       <input type="text" id="searchInput" placeholder="Buscar ejercicio..." oninput="applyFilters()">
     </div>
+    <div class="top-bar-status">
+      <div class="cloud-pill"><span id="cloudDot" class="cloud-dot"></span><span id="syncStatus">Preparando sincronización...</span></div>
+      <div class="cloud-pill cloud-pill-user">Usuario: <strong id="userEmail">—</strong></div>
+    </div>
     <button class="logout-btn" onclick="logoutUser()">Cerrar sesión</button>
   </div>
-</div>
-<div class="cloud-bar">
-  <div class="cloud-pill"><span id="cloudDot" class="cloud-dot"></span><span id="syncStatus">Preparando sincronización...</span></div>
-  <div class="cloud-pill">Usuario: <strong id="userEmail">—</strong></div>
 </div>
 
 <section class="ui-hero">
@@ -1430,7 +1432,19 @@ async function initSupabaseApp(){
   const { data } = await sbClient.auth.getSession();
   if(data.session){await startApp(data.session.user);} else {document.body.classList.add('locked');}
   sbClient.auth.onAuthStateChange(async (event, session)=>{
-    if(event==='SIGNED_IN' && session?.user) await startApp(session.user);
+    // Evita reiniciar/repintar toda la app cuando Supabase dispara
+    // SIGNED_IN al refrescar el token (esto pasa al volver de otra
+    // pestaña, al minimizar/restaurar el navegador, etc).
+    if(event==='SIGNED_IN' && session?.user){
+      if(currentUser && currentUser.id===session.user.id) return;
+      await startApp(session.user);
+    }
+    if(event==='TOKEN_REFRESHED'){
+      // Solo refrescamos los datos del usuario en silencio, sin
+      // recargar pantalla, spinner ni repintar todo.
+      currentUser = session?.user || currentUser;
+      return;
+    }
     if(event==='SIGNED_OUT') document.body.classList.add('locked');
   });
 }
@@ -2931,14 +2945,76 @@ body[data-theme="dark"] .theme-auto-switch::before {transform:translateX(44px);b
 .auth-theme-holder-fix22 .theme-auto-switch {background:var(--card);border-color:var(--border);color:var(--text)}
 .auth-theme-holder-fix22 .theme-auto-manual {background:var(--card);border-color:var(--border);color:var(--text)}
 @media(max-width:780px){.logo .fitplan-logo-text small{display:none!important}.logo img.fitplan-logo-img{width:36px!important;height:36px!important}.theme-auto-shell{order:10}.theme-auto-info{display:none}}
+/* ===== Rediseño de título y barra de estado en top-bar ===== */
+.logo .fitplan-logo-text{
+  position:relative!important;
+  display:flex!important;
+  flex-direction:column!important;
+  line-height:1!important;
+  gap:2px!important;
+}
+.logo .fitplan-logo-text strong{
+  font-family:'Oswald','Segoe UI',sans-serif!important;
+  font-size:21px!important;
+  font-weight:800!important;
+  letter-spacing:.06em!important;
+  text-transform:uppercase!important;
+  background:linear-gradient(90deg,#ffffff 0%,#ffd9b0 45%,var(--ui-accent,#ff6a00) 100%)!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  color:transparent!important;
+  text-shadow:none!important;
+}
+.logo .fitplan-logo-text strong span{
+  background:none!important;
+  -webkit-background-clip:initial!important;
+  background-clip:initial!important;
+  color:inherit!important;
+}
+.logo .fitplan-logo-text small{
+  font-family:'Inter','Segoe UI',sans-serif!important;
+  font-size:9px!important;
+  font-weight:800!important;
+  letter-spacing:.22em!important;
+  text-transform:uppercase!important;
+  color:rgba(255,255,255,.55)!important;
+}
+.logo .fitplan-logo-text::after{
+  content:'';
+  position:absolute;
+  left:0;bottom:-4px;
+  width:34px;height:2px;
+  background:linear-gradient(90deg,var(--ui-accent,#ff6a00),transparent);
+  border-radius:2px;
+}
+.top-bar-status{
+  display:flex!important;
+  align-items:center!important;
+  gap:8px!important;
+  margin-left:auto!important;
+}
+.top-bar-status .cloud-pill{
+  background:rgba(255,255,255,.06)!important;
+  border:1px solid rgba(255,255,255,.12)!important;
+  color:rgba(255,255,255,.82)!important;
+  box-shadow:none!important;
+  backdrop-filter:blur(6px);
+}
+.top-bar-status .cloud-pill strong{color:#fff!important}
+.top-bar-status .cloud-pill-user{display:none}
+@media(min-width:980px){.top-bar-status .cloud-pill-user{display:flex}}
+@media(max-width:700px){
+  .top-bar-status{order:5;width:100%;justify-content:flex-start}
+}
+
 </style>
 <script>
 (function(){
   const LOGO_URL='https://i.postimg.cc/Gp69Rrkd/Chat-GPT-Image-1-jun-2026-09-36-55-p-m.png';
   const MODE_KEY='fitplan_theme_auto_mode';
   const MANUAL_KEY='fitplan_theme_manual';
-  const FALLBACK_LAT=4.9825;   // Chinchiná, Caldas aprox.
-  const FALLBACK_LON=-75.6036;
+  const FALLBACK_LAT=4.8087;   // Chinchiná, Caldas aprox.
+  const FALLBACK_LON=-75.6906;
   let timerFix22=null;
   function q(id){return document.getElementById(id)}
   function rad(v){return v*Math.PI/180}
@@ -3007,12 +3083,13 @@ body[data-theme="dark"] .theme-auto-switch::before {transform:translateX(44px);b
   function setAutoThemeFix22(){localStorage.setItem(MODE_KEY,'auto');applyThemeFix22();}
   function requestLocationFix22(){
     try{
-      if(!navigator.geolocation)return;
-      navigator.geolocation.getCurrentPosition(pos=>{
-        localStorage.setItem('fitplan_lat',String(pos.coords.latitude));
-        localStorage.setItem('fitplan_lon',String(pos.coords.longitude));
-        applyThemeFix22();
-      },()=>{},{enableHighAccuracy:false,timeout:3500,maximumAge:86400000});
+      // Ubicación fija por solicitud: Pereira, Risaralda, Colombia.
+      localStorage.setItem('fitplan_lat','4.8087');
+      localStorage.setItem('fitplan_lon','-75.6906');
+      localStorage.setItem('fitplan_location_label','Pereira, Risaralda, Colombia');
+      if(typeof applyThemeFix22==='function') applyThemeFix22();
+    }catch(e){}
+  },()=>{},{enableHighAccuracy:false,timeout:3500,maximumAge:86400000});
     }catch(e){}
   }
   function reloadFullFix22(){try{const url=new URL(window.location.href);url.searchParams.set('_r',Date.now().toString());window.location.href=url.toString()}catch(e){window.location.reload()}}
@@ -3354,77 +3431,6 @@ body[data-theme="dark"] .theme-auto-switch::before {transform:translateX(44px);b
     runDailyRefresh();
     schedule();
   });
-  document.addEventListener('visibilitychange', function(){
-    if(!document.hidden){
-      runDailyRefresh();
-      schedule();
-    }
-  });
-})();
-</script>
-<script id="fitplan-force-reload-on-logo-and-logout">
-(function(){
-  if(window.__fitplanReloadPatchBound) return;
-  window.__fitplanReloadPatchBound = true;
-
-  const LOGOUT_RELOAD_DELAY_MS = 900;
-
-  function hardReload(){
-    try{
-      const url = new URL(window.location.href);
-      url.searchParams.set('_r', String(Date.now()));
-      window.location.replace(url.toString());
-    }catch(e){
-      window.location.reload();
-    }
-  }
-
-  function closeVisualStateBeforeReload(){
-    try{
-      document.querySelectorAll('.modal-overlay.show').forEach(el=>el.classList.remove('show'));
-      document.querySelectorAll('.section-page').forEach(el=>el.classList.remove('active'));
-      document.querySelectorAll('.ui-hero, .v2-showcase, .cloud-bar, .top-bar').forEach(el=>{ el.style.display='none'; });
-      document.body.classList.add('locked');
-      const email = document.getElementById('userEmail');
-      if(email) email.textContent='—';
-      const auth = document.getElementById('authScreen');
-      if(auth) auth.style.display='flex';
-    }catch(e){}
-  }
-
-  function bindLogoReload(){
-    document.querySelectorAll('.logo').forEach(function(el){
-      try{
-        const clean = el.cloneNode(true);
-        if(el.parentNode) el.parentNode.replaceChild(clean, el);
-        clean.style.cursor = 'pointer';
-        clean.title = 'Recargar FitPlan Pro';
-        clean.addEventListener('click', function(ev){
-          ev.preventDefault();
-          hardReload();
-        });
-      }catch(err){}
-    });
-  }
-
-  const oldLogoutUser = window.logoutUser || logoutUser;
-  window.logoutUser = async function(){
-    try{
-      await oldLogoutUser.apply(this, arguments);
-    }catch(e){
-      console.warn('logout fallback', e);
-    }
-    closeVisualStateBeforeReload();
-    setTimeout(hardReload, LOGOUT_RELOAD_DELAY_MS);
-  };
-  try{ logoutUser = window.logoutUser; }catch(e){}
-
-  window.addEventListener('load', function(){
-    setTimeout(bindLogoReload, 150);
-  });
-  document.addEventListener('visibilitychange', function(){
-    if(!document.hidden) setTimeout(bindLogoReload, 80);
-  });
 })();
 </script>
 <script id="fitplan-admin-multiimage-script-patch">
@@ -3691,330 +3697,355 @@ body[data-theme="dark"] .theme-auto-switch::before {transform:translateX(44px);b
   window.addEventListener('load', ()=>setTimeout(enhanceAllFix9Media, 600));
 })();
 </script>
-<script id="fitplan-tab-cache-spinner-nav-v2-script">
+<script id="fitplan-final-no-autoreload-live-script">
 (function(){
-  if(window.__fitplanTabCacheSpinnerNavV2) return;
-  window.__fitplanTabCacheSpinnerNavV2 = true;
+  if(window.__fitplanFinalNoAutoReloadLiveBound) return;
+  window.__fitplanFinalNoAutoReloadLiveBound = true;
 
-  const DRAFT_KEY = 'fitplan_v2_tab_draft_state';
-  const PAGE_KEY = 'fitplan_v2_pending_page';
-  const TAB_FRESH_KEY = 'fitplan_v2_last_visible';
-  const BOOT_KEY = 'fitplan_v2_show_boot_overlay';
-  const FRESH_TTL_MS = 180000; // 3 minutos
+  const DRAFT_KEY='fitplan_final_draft_v3';
+  const ACTIVE_PAGE_KEY='fitplan_final_active_page_v3';
+  const FETCH_META_KEY='fitplan_final_fetch_meta_v3';
+  const CLOUD_TTL=120000;
+  const MEDIA_TTL=180000;
+  const BG_DELAY=350;
 
+  const now=()=>Date.now();
   const q=(sel,root=document)=>root.querySelector(sel);
   const qsa=(sel,root=document)=>[...root.querySelectorAll(sel)];
-  const now=()=>Date.now();
-  const hasJSON=(k,f)=>{ try{ return JSON.parse(sessionStorage.getItem(k)||'null') ?? f; }catch(e){ return f; } };
-  const setJSON=(k,v)=>{ try{ sessionStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
+  const readJSON=(k,f)=>{try{return JSON.parse(sessionStorage.getItem(k)||'null') ?? f}catch(e){return f}};
+  const writeJSON=(k,v)=>{try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+  const fieldKey=el=>el ? (el.id||el.name||el.getAttribute('data-draft-key')||'') : '';
 
-  function ensureOverlay(){
-    let overlay = document.getElementById('fitplanBootOverlay');
-    if(!overlay){
-      overlay = document.createElement('div');
-      overlay.id = 'fitplanBootOverlay';
-      overlay.innerHTML = '<div class="fitplan-boot-card"><div class="fitplan-boot-spinner"></div><div class="fitplan-boot-title">CARGANDO FITPLAN</div><div class="fitplan-boot-sub">Restaurando tu sesión y tu vista guardada…</div></div>';
-      document.body.appendChild(overlay);
+  function ensureBoot(){
+    let ov=document.getElementById('fitplanBootOverlayFinal');
+    if(!ov){
+      ov=document.createElement('div');
+      ov.id='fitplanBootOverlayFinal';
+      ov.innerHTML='<div class="fitplan-boot-final-card"><div class="fitplan-boot-final-spinner"></div><div class="fitplan-boot-final-title">Cargando FitPlan</div><div class="fitplan-boot-final-sub">Validando sesión y restaurando tu vista…</div></div>';
+      document.body.appendChild(ov);
     }
-    return overlay;
+    return ov;
   }
-  function showOverlay(){
-    document.body.classList.add('fitplan-session-boot');
-    ensureOverlay().classList.add('show');
-    try{ sessionStorage.setItem(BOOT_KEY,'1'); }catch(e){}
-  }
-  function hideOverlay(){
-    document.body.classList.remove('fitplan-session-boot');
-    const overlay = document.getElementById('fitplanBootOverlay');
-    if(overlay) overlay.classList.remove('show');
-    try{ sessionStorage.removeItem(BOOT_KEY); }catch(e){}
-  }
-  function touchFresh(){ try{ sessionStorage.setItem(TAB_FRESH_KEY, String(now())); }catch(e){} }
-  function isFresh(){
-    try{
-      const t = Number(sessionStorage.getItem(TAB_FRESH_KEY) || 0);
-      return !!t && (now()-t) < FRESH_TTL_MS;
-    }catch(e){ return false; }
-  }
+  function showBoot(){document.body.classList.add('fitplan-boot-checking');ensureBoot().classList.add('show');}
+  function hideBoot(){document.body.classList.remove('fitplan-boot-checking');const ov=document.getElementById('fitplanBootOverlayFinal');if(ov)ov.classList.remove('show');}
 
-  function fieldKey(el){ return el ? (el.id || el.name || el.getAttribute('data-draft-key') || '') : ''; }
-  function captureDraftState(){
-    const fields = {};
-    qsa('input, textarea, select').forEach(el=>{
-      const key = fieldKey(el);
-      if(!key) return;
-      if(el.type === 'checkbox' || el.type === 'radio') fields[key] = !!el.checked;
-      else fields[key] = el.value;
-    });
-    setJSON(DRAFT_KEY, { fields, active: fieldKey(document.activeElement), scrollY: window.scrollY || 0 });
+  function toast(message,type='ok',timeout=2200){
+    let root=document.getElementById('fitplanLiveToastFinal');
+    if(!root){root=document.createElement('div');root.id='fitplanLiveToastFinal';document.body.appendChild(root);}
+    const t=document.createElement('div');
+    t.className='fitplan-final-toast '+type;
+    t.textContent=message;
+    root.appendChild(t);
+    requestAnimationFrame(()=>t.classList.add('show'));
+    setTimeout(()=>{t.classList.remove('show');setTimeout(()=>t.remove(),250)},timeout);
   }
-  function restoreDraftState(){
-    const payload = hasJSON(DRAFT_KEY, null);
-    if(!payload || !payload.fields) return;
-    Object.entries(payload.fields).forEach(([key, value])=>{
-      const el = document.getElementById(key) || document.querySelector(`[name="${CSS.escape(key)}"]`) || document.querySelector(`[data-draft-key="${CSS.escape(key)}"]`);
+  window.fitplanLiveToast = toast;
+
+  function currentPage(){return q('.section-page.active')?.id?.replace('-page','') || sessionStorage.getItem(ACTIVE_PAGE_KEY) || 'plan';}
+  function saveActivePage(page){try{sessionStorage.setItem(ACTIVE_PAGE_KEY,page||currentPage()||'plan')}catch(e){}}
+
+  function captureDraft(){
+    const fields={};
+    qsa('input,textarea,select').forEach(el=>{
+      const k=fieldKey(el); if(!k) return;
+      if(el.type==='checkbox'||el.type==='radio') fields[k]=!!el.checked;
+      else fields[k]=el.value;
+    });
+    writeJSON(DRAFT_KEY,{fields,active:fieldKey(document.activeElement),scrollY:window.scrollY||0,page:currentPage()});
+    saveActivePage(currentPage());
+  }
+  function restoreDraft(){
+    const data=readJSON(DRAFT_KEY,null); if(!data||!data.fields) return;
+    Object.entries(data.fields).forEach(([k,v])=>{
+      const el=document.getElementById(k)||document.querySelector(`[name="${CSS.escape(k)}"]`)||document.querySelector(`[data-draft-key="${CSS.escape(k)}"]`);
       if(!el) return;
-      if(el.type === 'checkbox' || el.type === 'radio') el.checked = !!value;
-      else if(String(el.value || '') !== String(value || '')) el.value = value ?? '';
+      if(el.type==='checkbox'||el.type==='radio') el.checked=!!v;
+      else if(String(el.value||'')!==String(v||'')) el.value=v??'';
     });
-    if(payload.active){
-      const active = document.getElementById(payload.active) || document.querySelector(`[name="${CSS.escape(payload.active)}"]`);
-      if(active && active.focus){ try{ active.focus({preventScroll:true}); }catch(e){ try{active.focus();}catch(_e){} } }
-    }
-    if(typeof payload.scrollY === 'number') setTimeout(()=>window.scrollTo(0, payload.scrollY), 50);
+    if(data.active){const el=document.getElementById(data.active)||document.querySelector(`[name="${CSS.escape(data.active)}"]`); if(el&&el.focus){try{el.focus({preventScroll:true})}catch(e){try{el.focus()}catch(_e){}}}}
+    if(typeof data.scrollY==='number') setTimeout(()=>window.scrollTo(0,data.scrollY),35);
   }
 
-  function pageFromElement(el){
-    const attr = el?.getAttribute?.('onclick') || '';
-    const m = attr.match(/showPage\(['"]([^'"]+)['"]\)/);
-    if(m) return m[1];
-    return el?.dataset?.page || '';
-  }
-  function rememberCurrentPage(page){
-    if(!page) return;
-    try{ sessionStorage.setItem(PAGE_KEY, page); }catch(e){}
-  }
-  function getPendingPage(){
-    try{ return sessionStorage.getItem(PAGE_KEY) || new URLSearchParams(location.search).get('_nav') || ''; }catch(e){ return ''; }
-  }
-  function clearPendingPage(){ try{ sessionStorage.removeItem(PAGE_KEY); }catch(e){} }
+  function meta(){return readJSON(FETCH_META_KEY,{})}
+  function setMeta(patch){writeJSON(FETCH_META_KEY,Object.assign({},meta(),patch))}
+  function fresh(name,ttl){const t=Number((meta()||{})[name]||0);return t && (now()-t)<ttl}
 
-  // Arranque visual inmediato: spinner en vez de login mientras se resuelve la sesión.
-  showOverlay();
+  function wrapAsync(name,factory){
+    const original=window[name]||globalThis[name];
+    if(typeof original!=='function') return;
+    const wrapped=factory(original);
+    window[name]=wrapped;
+    try{globalThis[name]=wrapped}catch(e){}
+  }
 
-  // Si el usuario toca una pestaña interna, guardamos la página objetivo y mostramos spinner.
-  document.addEventListener('click', function(ev){
-    const btn = ev.target.closest('button, a');
-    if(!btn) return;
-    const page = pageFromElement(btn);
-    if(!page) return;
-    captureDraftState();
-    rememberCurrentPage(page);
-    showOverlay();
-  }, true);
-
-  // Usuarios que vuelven a la pestaña del navegador: usar cache fresca y no dejar ver login.
-  document.addEventListener('visibilitychange', function(){
-    if(document.hidden){
-      captureDraftState();
-      touchFresh();
+  // Cache: evita cargar nube/multimedia repetidamente.
+  wrapAsync('loadCloudData', original=>async function(){
+    if(fresh('cloud',CLOUD_TTL) && window.cloudData && Object.keys(window.cloudData||{}).length){
+      if(typeof setSyncStatus==='function') setSyncStatus('Datos recientes en caché','ok');
       return;
     }
-    if(isFresh()){
-      restoreDraftState();
-      if(typeof setSyncStatus==='function') setSyncStatus('Volviste a la pestaña · usando caché local','ok');
-      hideOverlay();
-      return;
-    }
-    showOverlay();
-    setTimeout(()=>hideOverlay(), 550);
+    const r=await original.apply(this,arguments);
+    setMeta({cloud:now()});
+    return r;
+  });
+  wrapAsync('loadGlobalMedia', original=>async function(){
+    if(fresh('media',MEDIA_TTL) && window.globalMedia && Object.keys(window.globalMedia||{}).length) return;
+    const r=await original.apply(this,arguments);
+    setMeta({media:now()});
+    return r;
   });
 
-  // Compatibilidad BFCache: cuando el navegador restaura la pestaña, rehidratar sin login flash.
-  window.addEventListener('pageshow', function(ev){
-    if(ev.persisted || isFresh()){
-      restoreDraftState();
-      touchFresh();
-      hideOverlay();
-    }
-  });
-
-  // Envolver startApp: después del login/sesión restaurada, esconder overlay y abrir página recordada.
-  const originalStartApp = window.startApp || globalThis.startApp;
-  if(typeof originalStartApp === 'function'){
-    const wrappedStartApp = async function(){
-      showOverlay();
-      const result = await originalStartApp.apply(this, arguments);
-      touchFresh();
-      setTimeout(async ()=>{
-        const page = getPendingPage();
-        if(page){
-          try{
-            document.querySelectorAll('.section-page').forEach(s=>s.classList.remove('active'));
-            const sec = document.getElementById(page + '-page');
-            if(sec) sec.classList.add('active');
-            document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
-            const navBtn = document.querySelector(`.nav-btn[onclick*="showPage('${page}')"]`) || document.querySelector(`.nav-btn[onclick*='showPage("${page}")']`);
-            if(navBtn) navBtn.classList.add('active');
-            if(page==='stats' && typeof renderStats==='function') renderStats();
-            if(page==='admin'){
-              if(typeof renderAdminMediaManager==='function') renderAdminMediaManager();
-              if(typeof renderCustomExerciseList==='function') renderCustomExerciseList();
-              if(typeof loadAdminOverview==='function') await loadAdminOverview();
-            }
-            if(page==='routine' && typeof renderUserRoutines==='function') await renderUserRoutines();
-            if(page==='plan'){
-              if(typeof renderDashboard==='function') renderDashboard();
-              if(typeof renderFilters==='function') renderFilters();
-              if(typeof renderPlan==='function') renderPlan();
-            }
-            if(page==='today' && typeof renderToday==='function') renderToday();
-          }catch(e){ console.warn('No se pudo restaurar la página pendiente', page, e); }
-          clearPendingPage();
-          try{ const url = new URL(location.href); url.searchParams.delete('_nav'); history.replaceState({},'',url.toString()); }catch(e){}
-        }
-        restoreDraftState();
-        hideOverlay();
-      }, 220);
-      return result;
-    };
-    window.startApp = wrappedStartApp;
-    try{ globalThis.startApp = wrappedStartApp; }catch(e){}
-  }
-
-  // Envolver initSupabaseApp: si hay sesión guardada, mantener spinner mientras se valida.
-  const originalInitSupabaseApp = window.initSupabaseApp || globalThis.initSupabaseApp;
-  if(typeof originalInitSupabaseApp === 'function'){
-    const wrappedInit = async function(){
-      try{
-        return await originalInitSupabaseApp.apply(this, arguments);
-      } finally {
-        setTimeout(()=>{
-          const hasSession = !!(window.currentUser || (typeof currentUser !== 'undefined' && currentUser));
-          if(hasSession) hideOverlay();
-        }, 260);
+  async function backgroundRefresh(reason='sync'){
+    if(window.__fitplanFinalBgRefreshing) return;
+    window.__fitplanFinalBgRefreshing=true;
+    captureDraft();
+    try{
+      if(typeof setSyncStatus==='function') setSyncStatus('Conectado · actualizando en segundo plano','warn');
+      const tasks=[];
+      if(!fresh('media',MEDIA_TTL) && typeof loadGlobalMedia==='function') tasks.push(Promise.resolve(loadGlobalMedia()).catch(()=>{}));
+      if(!fresh('cloud',CLOUD_TTL) && typeof loadCloudData==='function') tasks.push(Promise.resolve(loadCloudData()).catch(()=>{}));
+      await Promise.all(tasks);
+      const page=currentPage();
+      if(typeof renderDashboard==='function') renderDashboard();
+      if(page==='plan' && typeof renderPlan==='function') renderPlan();
+      if(page==='stats' && typeof renderStats==='function') renderStats();
+      if(page==='routine' && typeof renderUserRoutines==='function') await renderUserRoutines();
+      if(page==='admin'){
+        if(typeof renderAdminMediaManager==='function') renderAdminMediaManager();
+        if(typeof renderCustomExerciseList==='function') renderCustomExerciseList();
       }
-    };
-    window.initSupabaseApp = wrappedInit;
-    try{ globalThis.initSupabaseApp = wrappedInit; }catch(e){}
+      if(page==='today' && typeof renderToday==='function') renderToday();
+      restoreDraft();
+      if(typeof setSyncStatus==='function') setSyncStatus('Base conectada en vivo','ok');
+    }catch(e){console.warn('backgroundRefresh',reason,e);restoreDraft();}
+    finally{window.__fitplanFinalBgRefreshing=false;}
+  }
+  window.fitplanBackgroundRefresh = backgroundRefresh;
+
+  function ensureRealtime(){
+    try{
+      if(typeof setupRealtime==='function'){setupRealtime();return;}
+      const c=window.sbClient || (typeof sbClient!=='undefined'?sbClient:null);
+      const u=window.currentUser || (typeof currentUser!=='undefined'?currentUser:null);
+      if(!c||!u||window.__fitplanFinalLiveChannel) return;
+      window.__fitplanFinalLiveChannel=c.channel('fitplan-final-live-'+u.id)
+        .on('postgres_changes',{event:'*',schema:'public',table:'exercise_media'},()=>backgroundRefresh('media-live'))
+        .on('postgres_changes',{event:'*',schema:'public',table:'fitplan_cycles',filter:'user_id=eq.'+u.id},()=>backgroundRefresh('progress-live'))
+        .on('postgres_changes',{event:'*',schema:'public',table:'personal_routines',filter:'user_id=eq.'+u.id},()=>backgroundRefresh('routine-live'))
+        .on('postgres_changes',{event:'*',schema:'public',table:'user_exercise_assignments',filter:'user_id=eq.'+u.id},()=>backgroundRefresh('assign-live'))
+        .subscribe();
+    }catch(e){console.warn('ensureRealtime',e)}
   }
 
-  // Si definitivamente no hay sesión, solo ahí dejamos ver login.
-  const originalShowAuthMsg = window.showAuthMsg || globalThis.showAuthMsg;
-  if(typeof originalShowAuthMsg === 'function'){
-    const wrappedShowAuthMsg = function(){
-      hideOverlay();
-      return originalShowAuthMsg.apply(this, arguments);
+  // Navegación interna: NUNCA recarga. Solo cambia sección y refresca silenciosamente.
+  const originalShowPage=window.showPage||globalThis.showPage;
+  if(typeof originalShowPage==='function'){
+    const wrappedShowPage=function(page){
+      page=page||'plan';
+      captureDraft();
+      saveActivePage(page);
+      let r;
+      try{r=originalShowPage.apply(this,arguments);}catch(e){console.warn('showPage original falló, fallback activo',e)}
+      setTimeout(()=>{
+        try{
+          qsa('.section-page').forEach(s=>s.classList.remove('active'));
+          const sec=document.getElementById(page+'-page'); if(sec)sec.classList.add('active');
+          qsa('.nav-btn').forEach(b=>b.classList.remove('active'));
+          const btn=document.querySelector(`.nav-btn[onclick*="showPage('${page}')"]`)||document.querySelector(`.nav-btn[onclick*='showPage("${page}")']`);
+          if(btn)btn.classList.add('active');
+          if(page==='plan'){
+            if(typeof renderDashboard==='function') renderDashboard();
+            if(typeof renderFilters==='function') renderFilters();
+            if(typeof renderPlan==='function') renderPlan();
+          }
+          if(page==='stats'&&typeof renderStats==='function') renderStats();
+          if(page==='routine'&&typeof renderUserRoutines==='function') Promise.resolve(renderUserRoutines()).catch(()=>{});
+          if(page==='admin'){
+            if(typeof renderAdminMediaManager==='function') renderAdminMediaManager();
+            if(typeof renderCustomExerciseList==='function') renderCustomExerciseList();
+            if(typeof loadAdminOverview==='function') loadAdminOverview();
+          }
+          if(page==='today'&&typeof renderToday==='function') renderToday();
+          restoreDraft();
+          backgroundRefresh('nav-silent');
+        }catch(err){console.warn('nav finalize',err)}
+      },50);
+      return r;
     };
-    window.showAuthMsg = wrappedShowAuthMsg;
-    try{ globalThis.showAuthMsg = wrappedShowAuthMsg; }catch(e){}
+    window.showPage=wrappedShowPage;
+    try{globalThis.showPage=wrappedShowPage}catch(e){}
   }
 
-  // Cargar página: tocar cache y ocultar spinner si sesión ya fue restaurada.
-  window.addEventListener('load', function(){
-    setTimeout(function(){
-      touchFresh();
-      const hasSession = !!(window.currentUser || (typeof currentUser !== 'undefined' && currentUser));
-      if(hasSession){
-        restoreDraftState();
-        hideOverlay();
-      }
-    }, 300);
+  // Logo: único botón que recarga manualmente.
+  function bindManualLogoReload(){
+    document.querySelectorAll('.logo').forEach(el=>{
+      const clean=el.cloneNode(true);
+      if(el.parentNode) el.parentNode.replaceChild(clean,el);
+      clean.title='Recargar FitPlan Pro';
+      clean.style.cursor='pointer';
+      clean.addEventListener('click',ev=>{
+        ev.preventDefault();
+        captureDraft();
+        showBoot();
+        try{const url=new URL(location.href);url.searchParams.set('_r',String(Date.now()));location.href=url.toString();}catch(e){location.reload();}
+      });
+    });
+  }
+
+  // Boot spinner solo al abrir/recargar documento, con cierre seguro.
+  showBoot();
+  setTimeout(()=>{
+    const hasUser=!!(window.currentUser||(typeof currentUser!=='undefined'&&currentUser));
+    if(hasUser || document.body.classList.contains('locked') || q('.section-page.active')) hideBoot();
+  },4200);
+
+  const originalStartApp=window.startApp||globalThis.startApp;
+  if(typeof originalStartApp==='function'){
+    const wrappedStartApp=async function(){
+      showBoot();
+      const r=await originalStartApp.apply(this,arguments);
+      ensureRealtime();
+      setTimeout(()=>{
+        const page=sessionStorage.getItem(ACTIVE_PAGE_KEY)||'plan';
+        if(typeof window.showPage==='function') window.showPage(page);
+        restoreDraft();
+        bindManualLogoReload();
+        hideBoot();
+      },220);
+      return r;
+    };
+    window.startApp=wrappedStartApp;
+    try{globalThis.startApp=wrappedStartApp}catch(e){}
+  }
+
+  const originalShowAuthMsg=window.showAuthMsg||globalThis.showAuthMsg;
+  if(typeof originalShowAuthMsg==='function'){
+    const wrapped=function(){hideBoot();return originalShowAuthMsg.apply(this,arguments)};
+    window.showAuthMsg=wrapped;try{globalThis.showAuthMsg=wrapped}catch(e){}
+  }
+
+  // Guardados: notificar y preservar escritura.
+  function wrapSave(name,msg,type='ok'){
+    const original=window[name]||globalThis[name]; if(typeof original!=='function') return;
+    const wrapped=async function(){captureDraft();const r=await original.apply(this,arguments);restoreDraft();toast(msg,type);return r;};
+    window[name]=wrapped;try{globalThis[name]=wrapped}catch(e){}
+  }
+  wrapSave('saveCloudData','✅ Guardado en la base de datos');
+  wrapSave('saveProcessSettings','✅ Proceso guardado');
+  wrapSave('saveAssignmentsForSelectedUser','✅ Asignaciones guardadas');
+  wrapSave('createCustomExercise','✅ Ejercicio guardado');
+  wrapSave('deleteCustomExercise','✅ Ejercicio eliminado');
+  wrapSave('createPersonalRoutine','✅ Rutina guardada');
+  wrapSave('saveAdminMedia','✅ Multimedia guardada');
+  wrapSave('saveAdminMediaFromPlan','✅ Multimedia guardada');
+
+  const oldSaveNotes=window.saveNotes||globalThis.saveNotes;
+  if(typeof oldSaveNotes==='function'){
+    const wrapped=function(){captureDraft();const r=oldSaveNotes.apply(this,arguments);restoreDraft();toast('💾 Nota guardada. Se sincroniza en segundo plano.','info');return r;};
+    window.saveNotes=wrapped;try{globalThis.saveNotes=wrapped}catch(e){}
+  }
+  const oldSaveDailyLog=window.saveDailyLog||globalThis.saveDailyLog;
+  if(typeof oldSaveDailyLog==='function'){
+    const wrapped=function(){captureDraft();const r=oldSaveDailyLog.apply(this,arguments);restoreDraft();toast('💾 Nota diaria guardada. Se sincroniza en segundo plano.','info');return r;};
+    window.saveDailyLog=wrapped;try{globalThis.saveDailyLog=wrapped}catch(e){}
+  }
+
+  window.addEventListener('load',()=>{
+    setTimeout(()=>{
+      bindManualLogoReload();
+      restoreDraft();
+      const page=sessionStorage.getItem(ACTIVE_PAGE_KEY);
+      if(page&&typeof window.showPage==='function') window.showPage(page);
+      const hasUser=!!(window.currentUser||(typeof currentUser!=='undefined'&&currentUser));
+      if(hasUser || document.body.classList.contains('locked') || q('.section-page.active')) hideBoot();
+      ensureRealtime();
+    },300);
   });
 })();
 </script>
-<script id="fitplan-spinner-fix-script">
+<script id="fitplan-restore-theme-no-tab-reload-script">
 (function(){
-  if(window.__fitplanSpinnerFixBound) return;
-  window.__fitplanSpinnerFixBound = true;
+  if(window.__fitplanRestoreThemeNoTabReload) return;
+  window.__fitplanRestoreThemeNoTabReload = true;
 
-  const PAGE_KEY = 'fitplan_v2_pending_page';
-  const MAX_BOOT_MS = 4200;
-  const NAV_SPINNER_MS = 320;
+  // Ubicación fija: Pereira, Risaralda, Colombia. No se solicita permiso de ubicación.
+  try{
+    localStorage.setItem('fitplan_lat','4.8087');
+    localStorage.setItem('fitplan_lon','-75.6906');
+    localStorage.setItem('fitplan_location_label','Pereira, Risaralda, Colombia');
+  }catch(e){}
 
-  function overlay(){ return document.getElementById('fitplanBootOverlay'); }
-  function hideNow(){
-    const ov = overlay();
-    if(ov) ov.classList.remove('show');
-    document.body.classList.remove('fitplan-session-boot');
+  window.requestLocationFix22 = function(){
+    try{
+      localStorage.setItem('fitplan_lat','4.8087');
+      localStorage.setItem('fitplan_lon','-75.6906');
+      localStorage.setItem('fitplan_location_label','Pereira, Risaralda, Colombia');
+      if(typeof window.applyThemeFix22 === 'function') window.applyThemeFix22();
+    }catch(e){}
+  };
+
+  function currentTheme(){
+    try{return document.body.getAttribute('data-theme') || localStorage.getItem('fitplan_manual_theme') || 'light';}catch(e){return 'light';}
   }
-  function showNow(){
-    const ov = overlay();
-    if(ov){ ov.classList.add('fix-fast'); ov.classList.add('show'); }
-    document.body.classList.add('fitplan-session-boot');
+  function applyTheme(theme){
+    try{
+      localStorage.setItem('fitplan_theme_mode','manual');
+      localStorage.setItem('fitplan_manual_theme',theme);
+      document.body.setAttribute('data-theme', theme);
+      if(typeof window.applyThemeFix22 === 'function') window.applyThemeFix22();
+    }catch(e){}
   }
-  function pendingPage(){ try{return sessionStorage.getItem(PAGE_KEY)||''}catch(e){return ''} }
-  function clearPendingPage(){ try{sessionStorage.removeItem(PAGE_KEY)}catch(e){} }
+  window.toggleFitplanThemeRestored = function(){
+    const next = currentTheme()==='dark' ? 'light' : 'dark';
+    applyTheme(next);
+  };
 
-  // 1) Failsafe global: nunca dejar spinner infinito.
-  showNow();
-  setTimeout(function(){
-    const hasSession = !!(window.currentUser || (typeof currentUser !== 'undefined' && currentUser));
-    if(hasSession || document.body.classList.contains('locked') || document.getElementById('authScreen')){
-      hideNow();
+  function themeHtml(){
+    return '<div class="theme-restore-shell" title="Cambiar tema claro/oscuro"><button type="button" class="theme-restore-switch" onclick="window.toggleFitplanThemeRestored()"><span class="sun">☀️</span><span class="moon">🌙</span></button><div class="theme-restore-info"><span class="theme-restore-label">Tema</span><span class="theme-restore-sub">Claro · Oscuro</span></div></div>';
+  }
+  function installThemeButtons(){
+    const top=document.querySelector('.top-bar-inner');
+    if(top && !document.getElementById('themeRestoreTop')){
+      const wrap=document.createElement('div');
+      wrap.id='themeRestoreTop';
+      wrap.innerHTML=themeHtml();
+      const nav=document.querySelector('.top-nav');
+      top.insertBefore(wrap, nav || top.children[1] || null);
     }
-  }, MAX_BOOT_MS);
-
-  // 2) Si la navegación es interna (Plan/Stats/Admin/etc), ocultar spinner rápido.
-  const originalShowPage = window.showPage || globalThis.showPage;
-  if(typeof originalShowPage === 'function'){
-    const wrappedShowPage = function(page){
-      let result;
-      try { result = originalShowPage.apply(this, arguments); }
-      finally {
-        try{ if(page) sessionStorage.setItem(PAGE_KEY, page); }catch(e){}
-        setTimeout(function(){
-          hideNow();
-          // asegurar activación visual si el showPage original falló por event.target o algo similar
-          try{
-            if(page){
-              document.querySelectorAll('.section-page').forEach(p=>p.classList.remove('active'));
-              const sec = document.getElementById(page+'-page');
-              if(sec) sec.classList.add('active');
-              document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
-              const navBtn = document.querySelector(`.nav-btn[onclick*="showPage('${page}')"]`) || document.querySelector(`.nav-btn[onclick*='showPage("${page}")']`);
-              if(navBtn) navBtn.classList.add('active');
-              if(page==='stats' && typeof renderStats==='function') renderStats();
-              if(page==='admin'){
-                if(typeof renderAdminMediaManager==='function') renderAdminMediaManager();
-                if(typeof renderCustomExerciseList==='function') renderCustomExerciseList();
-                if(typeof loadAdminOverview==='function') loadAdminOverview();
-              }
-              if(page==='routine' && typeof renderUserRoutines==='function') Promise.resolve(renderUserRoutines()).catch(()=>{});
-              if(page==='plan'){
-                if(typeof renderDashboard==='function') renderDashboard();
-                if(typeof renderFilters==='function') renderFilters();
-                if(typeof renderPlan==='function') renderPlan();
-              }
-              if(page==='today' && typeof renderToday==='function') renderToday();
-            }
-          }catch(e){ console.warn('fallback navegación', e); }
-        }, NAV_SPINNER_MS);
-      }
-      return result;
-    };
-    window.showPage = wrappedShowPage;
-    try{ globalThis.showPage = wrappedShowPage; }catch(e){}
+    const auth=document.querySelector('.auth-card');
+    if(auth && !document.getElementById('themeRestoreAuth')){
+      const holder=document.createElement('div');
+      holder.id='themeRestoreAuth';
+      holder.className='auth-theme-restore-holder';
+      holder.innerHTML=themeHtml();
+      auth.appendChild(holder);
+    }
   }
 
-  // 3) Tras restaurar sesión, abrir página pendiente y ocultar spinner sí o sí.
-  const originalStartApp = window.startApp || globalThis.startApp;
-  if(typeof originalStartApp === 'function'){
-    const wrappedStartApp = async function(){
-      const r = await originalStartApp.apply(this, arguments);
-      setTimeout(function(){
-        const page = pendingPage();
-        if(page && typeof window.showPage === 'function'){
-          try{ window.showPage(page); }catch(e){}
-          clearPendingPage();
-        }
-        hideNow();
-      }, 180);
-      return r;
-    };
-    window.startApp = wrappedStartApp;
-    try{ globalThis.startApp = wrappedStartApp; }catch(e){}
-  }
+  // No ejecutar nada al cambiar pestañas del navegador: sin reload, sin refresh, sin spinner.
+  // Nota: si el navegador descarta la pestaña por memoria, eso ya es externo al código.
 
-  // 4) Si aparece mensaje de auth o login, no dejar spinner encima.
-  const originalShowAuthMsg = window.showAuthMsg || globalThis.showAuthMsg;
-  if(typeof originalShowAuthMsg === 'function'){
-    const wrappedShowAuthMsg = function(){
-      hideNow();
-      return originalShowAuthMsg.apply(this, arguments);
-    };
-    window.showAuthMsg = wrappedShowAuthMsg;
-    try{ globalThis.showAuthMsg = wrappedShowAuthMsg; }catch(e){}
-  }
-
-  // 5) Al cargar la página, quitar spinner si ya existe UI o login.
   window.addEventListener('load', function(){
-    setTimeout(function(){
-      const planVisible = !!document.querySelector('.section-page.active');
-      const hasSession = !!(window.currentUser || (typeof currentUser !== 'undefined' && currentUser));
-      if(planVisible || hasSession || document.body.classList.contains('locked')) hideNow();
-    }, 260);
+    try{ installThemeButtons(); }catch(e){}
+    try{ window.requestLocationFix22(); }catch(e){}
   });
+  setTimeout(function(){
+    try{ installThemeButtons(); }catch(e){}
+    try{ window.requestLocationFix22(); }catch(e){}
+  }, 500);
+})();
+</script>
+<script id="fitplan-logo-original-entrenamiento-inteligente-patch">
+(function(){
+  function restoreLogoSubtitle(){
+    document.querySelectorAll('.logo').forEach(function(logo){
+      var img = logo.querySelector('.fitplan-logo-img');
+      var imgHtml = img ? img.outerHTML : '<img class="fitplan-logo-img" src="https://i.postimg.cc/Gp69Rrkd/Chat-GPT-Image-1-jun-2026-09-36-55-p-m.png" alt="FitPlan Pro">';
+      logo.innerHTML = imgHtml + '<span class="fitplan-logo-text"><strong>Fit<span style="color:var(--primary)">Plan</span> Pro</strong><small>Entrenamiento inteligente</small></span>';
+    });
+  }
+  window.addEventListener('load', restoreLogoSubtitle);
+  setTimeout(restoreLogoSubtitle, 300);
 })();
 </script>
 </body>
